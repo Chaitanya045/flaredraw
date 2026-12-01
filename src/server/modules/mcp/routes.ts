@@ -19,7 +19,7 @@ mcpRoutes.get('/', (c) => {
   return c.json({
     name: 'FlareDraw',
     version: '1.0.0',
-    description: 'Create and manage Excalidraw drawings on draw.flared.au',
+    description: 'Create and manage Excalidraw drawings on FlareDraw',
     instructions: 'IMPORTANT: Call the read_guide tool before creating your first diagram — it contains element sizing rules that prevent text clipping and layout issues. Use create_diagram for one-step diagram creation with shareable link. Use create_drawing + update_drawing for iterative editing. Drawings are stored as standard Excalidraw JSON.',
     transports: ['streamable-http'],
     endpoints: {

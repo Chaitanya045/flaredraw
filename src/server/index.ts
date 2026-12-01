@@ -12,12 +12,12 @@ import { oauthRoutes, wellKnownRoutes } from './modules/mcp/oauth-routes'
 type Bindings = {
   DB: D1Database
   STORAGE: R2Bucket
-  AI: Ai
   BROWSER: Fetcher
   BETTER_AUTH_SECRET: string
   BETTER_AUTH_URL: string
   GOOGLE_CLIENT_ID: string
   GOOGLE_CLIENT_SECRET: string
+  ALLOWED_EMAILS: string
 }
 
 type Variables = {

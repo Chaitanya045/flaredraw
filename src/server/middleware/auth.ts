@@ -1,7 +1,7 @@
 import type { Context, Next } from 'hono'
 import { eq } from 'drizzle-orm'
 import { drizzle } from 'drizzle-orm/d1'
-import { createAuth } from '../modules/auth'
+import { createAuth, isAuthEmailAllowed } from '../modules/auth'
 import { apiTokens, mcpOAuthTokens } from '../db/schema'
 import { users } from '../db/schema'
 
@@ -80,6 +80,10 @@ export function authMiddleware() {
           return c.json({ error: 'Token user not found' }, 401)
         }
 
+        if (!isAuthEmailAllowed(user.email, c.env.ALLOWED_EMAILS)) {
+          return c.json({ error: 'Forbidden' }, 403)
+        }
+
         c.set('user', user)
         c.set('authMethod', 'api-token' as AuthMethod)
 
@@ -119,6 +123,10 @@ export function authMiddleware() {
           return c.json({ error: 'Token user not found' }, 401)
         }
 
+        if (!isAuthEmailAllowed(user.email, c.env.ALLOWED_EMAILS)) {
+          return c.json({ error: 'Forbidden' }, 403)
+        }
+
         c.set('user', user)
         c.set('authMethod', 'mcp-oauth' as AuthMethod)
         return next()
@@ -133,6 +141,10 @@ export function authMiddleware() {
     const session = await auth.api.getSession({ headers: c.req.raw.headers })
     if (!session?.user) {
       return c.json({ error: 'Unauthorized' }, 401)
+    }
+
+    if (!isAuthEmailAllowed(session.user.email, c.env.ALLOWED_EMAILS)) {
+      return c.json({ error: 'Forbidden' }, 403)
     }
 
     c.set('user', session.user)
@@ -153,6 +165,10 @@ export function sessionOnlyMiddleware() {
     const session = await auth.api.getSession({ headers: c.req.raw.headers })
     if (!session?.user) {
       return c.json({ error: 'Unauthorized — session required' }, 401)
+    }
+
+    if (!isAuthEmailAllowed(session.user.email, c.env.ALLOWED_EMAILS)) {
+      return c.json({ error: 'Forbidden' }, 403)
     }
 
     c.set('user', session.user)

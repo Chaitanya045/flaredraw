@@ -2,12 +2,14 @@ import { Hono } from 'hono'
 import { eq, and } from 'drizzle-orm'
 import { drizzle } from 'drizzle-orm/d1'
 import { hashToken } from '../../middleware/auth'
+import { isAuthEmailAllowed } from '../auth'
 import { mcpOAuthClients, mcpOAuthCodes, mcpOAuthTokens, users, accounts } from '../../db/schema'
 
 type Bindings = {
   DB: D1Database
   GOOGLE_CLIENT_ID: string
   GOOGLE_CLIENT_SECRET: string
+  ALLOWED_EMAILS: string
 }
 
 const oauthRoutes = new Hono<{ Bindings: Bindings }>()
@@ -234,6 +236,11 @@ oauthRoutes.get('/callback', async (c) => {
   }
 
   const googleUser = await userInfoRes.json<{ email: string; name: string; picture?: string }>()
+
+  // @security[auth-allowlist] Same allowlist as the web sign-in.
+  if (!isAuthEmailAllowed(googleUser.email, c.env.ALLOWED_EMAILS)) {
+    return c.text('Access denied. This account is not authorised.', 403)
+  }
 
   // Find or create user
   let [user] = await db

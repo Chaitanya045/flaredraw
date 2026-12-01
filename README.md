@@ -52,7 +52,10 @@ BETTER_AUTH_SECRET=<random-secret>
 BETTER_AUTH_URL=http://localhost:5173
 GOOGLE_CLIENT_ID=<your-google-client-id>
 GOOGLE_CLIENT_SECRET=<your-google-client-secret>
+ALLOWED_EMAILS=you@example.com
 ```
+
+`ALLOWED_EMAILS` is a comma-separated list of the only Google accounts allowed to sign in. If it is empty, nobody can sign in.
 
 Generate a secret: `python3 -c "import secrets; print(secrets.token_urlsafe(32))"`
 
@@ -92,9 +95,10 @@ npx wrangler secret put BETTER_AUTH_SECRET
 npx wrangler secret put BETTER_AUTH_URL
 npx wrangler secret put GOOGLE_CLIENT_ID
 npx wrangler secret put GOOGLE_CLIENT_SECRET
+npx wrangler secret put ALLOWED_EMAILS
 
-# Deploy
-pnpm deploy
+# Deploy (always rebuild first: the Cloudflare Vite plugin generates the deploy config)
+npx vite build && npx wrangler deploy
 ```
 
 Add your production domain to the Google OAuth authorised origins and redirect URIs.

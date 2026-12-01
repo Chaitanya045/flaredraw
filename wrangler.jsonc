@@ -1,6 +1,6 @@
 {
   "name": "flaredraw",
-  "account_id": "0460574641fdbb98159c98ebf593e2bd",
+  "account_id": "940d14f56cb81ce60ff9b23aeb820481",
   "compatibility_date": "2026-03-01",
   "compatibility_flags": ["nodejs_compat"],
   "main": "./src/server/index.ts",
@@ -15,23 +15,19 @@
     {
       "binding": "DB",
       "database_name": "flaredraw-db",
-      "database_id": "679c2d57-5374-4349-b0e4-7542fcab6d0e",
+      "database_id": "a33b2def-53c8-4df2-8821-120a154844d6",
       "migrations_dir": "drizzle"
     }
+  ],
+  "routes": [
+    { "pattern": "excalidraw.chaitanya.top", "custom_domain": true }
   ],
   "r2_buckets": [
     {
       "binding": "STORAGE",
       "bucket_name": "flaredraw-storage"
     }
-  ],
-  "ai": {
-    "binding": "AI"
-  },
-  "browser": {
-    "binding": "BROWSER"
-  },
-  "routes": [
-    { "pattern": "draw.flared.au", "custom_domain": true }
   ]
+  // Workers AI and Browser Rendering bindings removed: AI was unused, and
+  // Browser Rendering only powered optional PNG previews of share links.
 }

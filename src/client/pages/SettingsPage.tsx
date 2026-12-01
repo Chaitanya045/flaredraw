@@ -85,7 +85,7 @@ export function SettingsPage() {
     {
       mcpServers: {
         flaredraw: {
-          url: 'https://draw.flared.au/api/mcp/message',
+          url: `${window.location.origin}/api/mcp/message`,
         },
       },
     },
@@ -97,7 +97,7 @@ export function SettingsPage() {
     {
       mcpServers: {
         flaredraw: {
-          url: 'https://draw.flared.au/api/mcp/message',
+          url: `${window.location.origin}/api/mcp/message`,
           headers: {
             Authorization: 'Bearer YOUR_TOKEN_HERE',
           },
@@ -265,7 +265,7 @@ export function SettingsPage() {
           </p>
           <div className="mt-3">
             <pre className="overflow-x-auto rounded-lg border border-zinc-200 bg-zinc-100 p-4 text-xs font-mono text-zinc-800 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200">{`# Create a diagram with a share link
-curl -X POST https://draw.flared.au/api/v1/diagram \\
+curl -X POST ${window.location.origin}/api/v1/diagram \\
   -H "Authorization: Bearer YOUR_TOKEN" \\
   -H "Content-Type: application/json" \\
   -d '{
@@ -289,9 +289,9 @@ curl -X POST https://draw.flared.au/api/v1/diagram \\
 # {
 #   "drawingId": "abc123",
 #   "shareId": "xyz789",
-#   "shareUrl": "https://draw.flared.au/s/xyz789",
-#   "pngUrl": "https://draw.flared.au/api/shares/xyz789/png",
-#   "editUrl": "https://draw.flared.au/draw/abc123"
+#   "shareUrl": "${window.location.origin}/s/xyz789",
+#   "pngUrl": "${window.location.origin}/api/shares/xyz789/png",
+#   "editUrl": "${window.location.origin}/draw/abc123"
 # }`}</pre>
           </div>
         </section>
